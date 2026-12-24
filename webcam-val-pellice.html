@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Webcam meteo — Val Pellice</title>
 <style>
   :root{
@@ -32,67 +33,94 @@
   .log ul{margin:0;padding-left:16px}
   .log li{margin-bottom:4px;line-height:1.4}
   button.refresh{background:var(--accent);color:#0b0d0f;border:none;padding:8px 16px;border-radius:6px;font-weight:600;cursor:pointer;font-size:.85rem}
+  .top,.msg{display:none}
+  .cam.err .msg{display:block;color:var(--muted);font-size:.9rem;text-align:center;padding:12px}
+  @media (max-width:700px), (max-height:500px) and (pointer:coarse){
+    html{scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%}
+    body{padding:0}
+    header{scroll-snap-align:start;padding:calc(20px + env(safe-area-inset-top)) 18px 18px}
+    header .sub{font-size:.82rem;margin-bottom:12px}
+    h2{display:none}
+    .grid{display:contents}
+    .cam{position:relative;isolation:isolate;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:#000;border:0;border-radius:0;scroll-snap-align:start;scroll-snap-stop:always}
+    .cam::before{content:"";position:absolute;inset:-40px;z-index:-1;background:var(--shot) center/cover;filter:blur(28px) brightness(.35)}
+    .cam img{width:100%;height:auto;max-height:100%;min-height:180px;aspect-ratio:auto;object-fit:contain;background:transparent}
+    .cam.err img{display:none}
+    .top{display:flex;justify-content:space-between;position:absolute;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 18px 24px;font-size:.8rem;color:#fff;background:linear-gradient(rgba(0,0,0,.65),transparent)}
+    .cam .body{position:absolute;left:0;right:0;bottom:0;padding:28px 18px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.8))}
+    .cam .name{font-size:1.15rem}
+    .cam .desc{font-size:.88rem;color:#d5dbe0}
+    .cam a.open{font-size:.9rem;padding:6px 0}
+    footer{scroll-snap-align:start;min-height:100vh;min-height:100svh;padding:24px 18px 40px}
+  }
+  @media (max-height:500px) and (pointer:coarse){
+    .cam img{height:100%}
+    .cam .desc{display:none}
+    .cam .body{padding-top:12px;padding-bottom:8px}
+  }
 </style>
 </head>
 <body>
 
+<header>
 <h1>Webcam meteo — Val Pellice</h1>
-<div class="sub">Fonti: Comprensorio Alpino TO1 e Unione Montana del Pinerolese (enti istituzionali). URL diretti alle immagini, nessun sito/portale intermedio con pubblicità o tracciamento. Aggiornamento immagini ogni 5 minuti.</div>
+<div class="sub">Fonte: Meteopinerolese.it (Centro Meteo Pinerolese), il portale che aggrega le webcam ufficiali della Val Pellice. URL diretti alle immagini, nessun sito/portale intermedio con pubblicità o tracciamento. Aggiornamento immagini ogni 5 minuti.</div>
 
 <button class="refresh" onclick="location.reload()">Aggiorna ora</button>
+</header>
 
 <h2>Val Pellice — immagine diretta (embeddabile)</h2>
 <div class="grid" id="live-grid">
-  <div class="cam">
-    <img data-src="http://www.kapra.it/webcam/webcam.jpg" alt="Angrogna - Colle Vaccera">
+  <div class="cam" data-ferma>
+    <img data-src="http://www.kapra.it/webcam/webcam.jpg" src="http://www.kapra.it/webcam/webcam.jpg" alt="Angrogna - Colle Vaccera">
     <div class="body">
-      <div class="name">Angrogna</div>
-      <div class="desc">Veduta sull'alta Val Pellice dai pressi del Colle Vaccera</div>
+      <div class="name">Angrogna <span class="badge">immagine non aggiornata</span></div>
+      <div class="desc">Veduta sull'alta Val Pellice dai pressi del Colle Vaccera — immagine ferma al 17/02/2026</div>
       <div class="meta"><a class="open" href="http://www.kapra.it/webcam/webcam.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="http://rifugipiemonte.cmstino.com/webcam/webcamvalpe01/vaccera.jpg" alt="Angrogna - Rifugio La Jumarre">
+  <div class="cam" data-ferma>
+    <img data-src="http://rifugipiemonte.cmstino.com/webcam/webcamvalpe01/vaccera.jpg" src="http://rifugipiemonte.cmstino.com/webcam/webcamvalpe01/vaccera.jpg" alt="Angrogna - Rifugio La Jumarre">
     <div class="body">
       <div class="name">Angrogna <span class="badge">non raggiungibile</span></div>
-      <div class="desc">Veduta dal Rifugio La Jumarre (Vaccera) — URL attualmente rotto, in verifica</div>
+      <div class="desc">Veduta dal Rifugio La Jumarre (Vaccera) — il dominio stesso risulta ora in vendita/parcheggiato, nessuna fonte alternativa trovata</div>
       <div class="meta"><a class="open" href="http://rifugipiemonte.cmstino.com/webcam/webcamvalpe01/vaccera.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://www.umpinerolese.it/cgi-bin/webcam/barant.jpg" alt="Bobbio Pellice - Rifugio Barant">
+  <div class="cam" data-ferma>
+    <img data-src="https://www.umpinerolese.it/cgi-bin/webcam/barant.jpg" src="https://www.umpinerolese.it/cgi-bin/webcam/barant.jpg" alt="Bobbio Pellice - Rifugio Barant">
     <div class="body">
       <div class="name">Bobbio Pellice <span class="badge">immagine non aggiornata</span></div>
-      <div class="desc">Vista dal Rifugio Barant — gestione cambiata, il nuovo sito non ha più una webcam live</div>
+      <div class="desc">Vista dal Rifugio Barant — gestione cambiata, il nuovo sito non ha più una webcam live (immagine ferma al 13/10/2023)</div>
       <div class="meta"><a class="open" href="https://www.umpinerolese.it/cgi-bin/webcam/barant.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://www.jervis.it/webcam/wc1280.jpg" alt="Bobbio Pellice - Rifugio Jervis">
+  <div class="cam" data-ferma>
+    <img data-src="https://www.jervis.it/webcam/wc1280.jpg" src="https://www.jervis.it/webcam/wc1280.jpg" alt="Bobbio Pellice - Rifugio Jervis">
     <div class="body">
-      <div class="name">Bobbio Pellice</div>
-      <div class="desc">Conca del Prà, dal Rifugio Jervis</div>
+      <div class="name">Bobbio Pellice <span class="badge">immagine non aggiornata</span></div>
+      <div class="desc">Conca del Prà, dal Rifugio Jervis — immagine ferma al 22/08/2026</div>
       <div class="meta"><a class="open" href="https://www.jervis.it/webcam/wc1280.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://www.campeggiolaroccia.it/webcam/webcam.jpg" alt="Bobbio Pellice - Campeggio La Roccia">
+  <div class="cam" data-ferma>
+    <img data-src="https://www.campeggiolaroccia.it/webcam/webcam.jpg" src="https://www.campeggiolaroccia.it/webcam/webcam.jpg" alt="Bobbio Pellice - Campeggio La Roccia">
     <div class="body">
-      <div class="name">Bobbio Pellice</div>
-      <div class="desc">Veduta dal campeggio di Bobbio Pellice</div>
+      <div class="name">Bobbio Pellice <span class="badge">immagine non aggiornata</span></div>
+      <div class="desc">Veduta dal campeggio di Bobbio Pellice — immagine ferma al 18/02/2026</div>
       <div class="meta"><a class="open" href="https://www.campeggiolaroccia.it/webcam/webcam.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
   <div class="cam">
-    <img data-src="http://content.meteobridge.com/cam/0508a562bbd3ee76671d4d0f2249ea59/camplus.jpg" alt="Torre Pellice - Monte Vandalino">
+    <img data-src="https://content.meteobridge.com/cam/0508a562bbd3ee76671d4d0f2249ea59/camplus.jpg" src="https://content.meteobridge.com/cam/0508a562bbd3ee76671d4d0f2249ea59/camplus.jpg" alt="Torre Pellice - Monte Vandalino">
     <div class="body">
       <div class="name">Torre Pellice</div>
       <div class="desc">Vista sul Monte Vandalino (Liceo Valdese)</div>
-      <div class="meta"><a class="open" href="http://content.meteobridge.com/cam/0508a562bbd3ee76671d4d0f2249ea59/camplus.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="meta"><a class="open" href="https://content.meteobridge.com/cam/0508a562bbd3ee76671d4d0f2249ea59/camplus.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://content.meteobridge.com/cam/d73be7a6de6eab9eeaf482fc0115d7f9/camplus.jpg" alt="Villar Pellice - Alta Valle">
+    <img data-src="https://content.meteobridge.com/cam/d73be7a6de6eab9eeaf482fc0115d7f9/camplus.jpg" src="https://content.meteobridge.com/cam/d73be7a6de6eab9eeaf482fc0115d7f9/camplus.jpg" alt="Villar Pellice - Alta Valle">
     <div class="body">
       <div class="name">Villar Pellice</div>
       <div class="desc">Veduta sull'alta Valle, verso Bobbio</div>
@@ -100,7 +128,7 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://webcam.soluzionimeteo.it/villarpellice/webcam.jpg" alt="Villar Pellice - Bassa Valle">
+    <img data-src="https://webcam.soluzionimeteo.it/villarpellice/webcam.jpg" src="https://webcam.soluzionimeteo.it/villarpellice/webcam.jpg" alt="Villar Pellice - Bassa Valle">
     <div class="body">
       <div class="name">Villar Pellice</div>
       <div class="desc">Vista verso la bassa Valle e il paese</div>
@@ -108,7 +136,7 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://www.alpimedia.it/webcam/montoso.jpg" alt="Bagnolo Piemonte - Montoso, Piazza Frioland">
+    <img data-src="https://www.alpimedia.it/webcam/montoso.jpg" src="https://www.alpimedia.it/webcam/montoso.jpg" alt="Bagnolo Piemonte - Montoso, Piazza Frioland">
     <div class="body">
       <div class="name">Bagnolo Piemonte <span class="badge">Montoso</span></div>
       <div class="desc">Piazza Frioland a Montoso (comune limitrofo alla Val Pellice)</div>
@@ -116,45 +144,109 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://www.alpimedia.it/webcam/rucas.jpg" alt="Bagnolo Piemonte - Rumella a Montoso">
+    <img data-src="https://www.alpimedia.it/webcam/rucas.jpg" src="https://www.alpimedia.it/webcam/rucas.jpg" alt="Bagnolo Piemonte - Rumella a Montoso">
     <div class="body">
       <div class="name">Bagnolo Piemonte <span class="badge">Montoso</span></div>
       <div class="desc">Vista Rumella a Montoso</div>
       <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/rucas.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
+  <div class="cam">
+    <img data-src="https://webcam2.bandablu.it/memfs/ccee2dbf-7635-4c4e-8c81-6a0369692850.jpg" src="https://webcam2.bandablu.it/memfs/ccee2dbf-7635-4c4e-8c81-6a0369692850.jpg" alt="Torre Pellice / Rorà - Rocca Bera">
+    <div class="body">
+      <div class="name">Torre Pellice / Rorà</div>
+      <div class="desc">Rocca Bera — panorama sull'alta Val Pellice (rete Bandablu)</div>
+      <div class="meta"><a class="open" href="https://webcam2.bandablu.it/memfs/ccee2dbf-7635-4c4e-8c81-6a0369692850.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam">
+    <img data-src="https://webcam2.bandablu.it/memfs/9cfd1544-7ea1-414b-9c3e-74595a92c371.jpg" src="https://webcam2.bandablu.it/memfs/9cfd1544-7ea1-414b-9c3e-74595a92c371.jpg" alt="Prarostino - Bric Poi">
+    <div class="body">
+      <div class="name">Prarostino</div>
+      <div class="desc">Bric Poi — vista sulla bassa Val Pellice (rete Bandablu)</div>
+      <div class="meta"><a class="open" href="https://webcam2.bandablu.it/memfs/9cfd1544-7ea1-414b-9c3e-74595a92c371.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam">
+    <img data-src="https://webcam2.bandablu.it/memfs/8c4e20e6-57af-4773-90ec-ad41d2c1caf5.jpg" src="https://webcam2.bandablu.it/memfs/8c4e20e6-57af-4773-90ec-ad41d2c1caf5.jpg" alt="Angrogna - Bagnou">
+    <div class="body">
+      <div class="name">Angrogna</div>
+      <div class="desc">Bagnou — vista sulla bassa valle (rete Bandablu)</div>
+      <div class="meta"><a class="open" href="https://webcam2.bandablu.it/memfs/8c4e20e6-57af-4773-90ec-ad41d2c1caf5.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam">
+    <img data-src="https://images-webcams.windy.com/32/1548409832/current/full/1548409832.jpg" src="https://images-webcams.windy.com/32/1548409832/current/full/1548409832.jpg" alt="Bagnolo Piemonte - Rucas, pista da bob">
+    <div class="body">
+      <div class="name">Bagnolo Piemonte</div>
+      <div class="desc">Rucas — pista da bob/slittino (rucaski.com, via mirror Windy)</div>
+      <div class="meta"><a class="open" href="https://images-webcams.windy.com/32/1548409832/current/full/1548409832.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam">
+    <img data-src="https://images-webcams.windy.com/65/1670690265/current/full/1670690265.jpg" src="https://images-webcams.windy.com/65/1670690265/current/full/1670690265.jpg" alt="Bagnolo Piemonte - Rucas, panorama sulle pianure">
+    <div class="body">
+      <div class="name">Bagnolo Piemonte</div>
+      <div class="desc">Rucas — panorama sulle pianure (rucaski.com, via mirror Windy)</div>
+      <div class="meta"><a class="open" href="https://images-webcams.windy.com/65/1670690265/current/full/1670690265.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
 </div>
 
+<footer>
 <h2>Val Pellice — pagina con feed (non embeddabile direttamente)</h2>
 <div class="link-only">
   <div><div class="name">San Pietro Val Lemina</div><div class="desc">Vista del centro paese — Pro Loco S. Pietro V.L.</div></div>
   <a href="https://www.lemina.it/webcam.html" target="_blank">apri ↗</a>
 </div>
-<div class="link-only">
-  <div><div class="name">Torre Pellice / Rorà — Rocca Bera</div><div class="desc">Panorama sull'alta Val Pellice (rete Bandablu)</div></div>
-  <a href="https://webcam2.bandablu.it/ccee2dbf-7635-4c4e-8c81-6a0369692850.html" target="_blank">apri ↗</a>
-</div>
-<div class="link-only">
-  <div><div class="name">Prarostino — Bric Boi</div><div class="desc">Vista sulla bassa Val Pellice (rete Bandablu)</div></div>
-  <a href="https://webcam2.bandablu.it/9cfd1544-7ea1-414b-9c3e-74595a92c371.html" target="_blank">apri ↗</a>
-</div>
-<div class="link-only">
-  <div><div class="name">Angrogna — Bagnou</div><div class="desc">Vista sulla bassa valle (rete Bandablu)</div></div>
-  <a href="https://webcam2.bandablu.it/8c4e20e6-57af-4773-90ec-ad41d2c1caf5.html" target="_blank">apri ↗</a>
-</div>
 
 <div class="note">
-Copertura attuale: Angrogna, Bobbio Pellice, Torre Pellice, Villar Pellice — l'asse principale della Val Pellice, verificato sulla fonte ufficiale del Comprensorio Alpino TO1. Bagnolo Piemonte/Montoso incluso come comune limitrofo. San Pietro Val Lemina, Rocca Bera e Prarostino restano come pagina con feed, non embeddabili direttamente.
+Copertura attuale: Angrogna, Bobbio Pellice, Torre Pellice, Villar Pellice, Rorà e Prarostino per la Val Pellice, verificato sulla fonte ufficiale (Comprensorio Alpino TO1 / Meteopinerolese.it). Bagnolo Piemonte/Montoso e Rucas inclusi come comuni limitrofi. Solo San Pietro Val Lemina resta come pagina con feed, non embeddabile direttamente.
 </div>
 
 <div class="log">
 <h3>Log manutenzione</h3>
 <ul>
-  <li>20/08/2026 20:45 — Rifugio Barant: immagine ferma al 2023. Il rifugio ha cambiato gestione (nuovo sito rifugiobarant.it), che non ha più una webcam live, solo foto pubblicate a mano. Nessuna fonte aggiornata trovata — marcato "immagine non aggiornata", da ricontrollare in futuro.</li>
+  <li>24/12/2026 09:42 — Nuova vista per cellulare: una webcam per schermata, con scorrimento verso il basso; le ferme da tempo vanno in fondo. Controllate una per una tutte le 15 webcam: 10 aggiornate a oggi; ferme Vaccera (17/02), Barant (13/10/2023), Jervis (22/08) e La Roccia (18/02), La Jumarre non più esistente. Nessuna webcam nuova trovata.</li>
 </ul>
 </div>
+</footer>
 
 <script>
+  const phone = matchMedia('(max-width:700px), (max-height:500px) and (pointer:coarse)').matches;
+  const cards = [...document.querySelectorAll('.cam')];
+  // nome della zona preso dal titolo di sezione
+  cards.forEach(c => {
+    let h = c.parentElement.previousElementSibling;
+    while (h && h.tagName !== 'H2') h = h.previousElementSibling;
+    c.dataset.zone = h ? h.textContent.split(' — ')[0] : '';
+  });
+  // sul telefono le webcam ferme da tempo vanno in fondo
+  if (phone) {
+    const last = [...document.querySelectorAll('.grid')].pop();
+    const old = document.createElement('div');
+    old.className = 'grid';
+    last.after(old);
+    cards.filter(c => 'ferma' in c.dataset).forEach(c => old.append(c));
+  }
+  const shown = [...document.querySelectorAll('.cam')];
+  shown.forEach((c, i) => {
+    const top = document.createElement('div');
+    top.className = 'top';
+    top.innerHTML = '<span></span><span></span>';
+    top.firstChild.textContent = c.dataset.zone;
+    top.lastChild.textContent = (i + 1) + ' / ' + shown.length;
+    const msg = document.createElement('div');
+    msg.className = 'msg';
+    msg.textContent = 'Immagine non disponibile qui: prova “apri originale”.';
+    const img = c.querySelector('img');
+    c.prepend(top);
+    img.after(msg);
+    img.addEventListener('load', () => { c.classList.remove('err'); c.style.setProperty('--shot', 'url("' + img.src + '")'); });
+    img.addEventListener('error', () => c.classList.add('err'));
+    // tocco sull'immagine: apre l'originale, da ingrandire con le dita
+    if (phone) img.addEventListener('click', () => window.open(c.querySelector('a.open').href, '_blank'));
+  });
   function refreshImages(){
     document.querySelectorAll('.cam img[data-src]').forEach(img => {
       const base = img.getAttribute('data-src');

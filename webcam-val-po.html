@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Webcam meteo — Val Po</title>
 <style>
   :root{
@@ -27,19 +28,46 @@
   .log ul{margin:0;padding-left:16px}
   .log li{margin-bottom:4px;line-height:1.4}
   button.refresh{background:var(--accent);color:#0b0d0f;border:none;padding:8px 16px;border-radius:6px;font-weight:600;cursor:pointer;font-size:.85rem}
+  .top,.msg{display:none}
+  .cam.err .msg{display:block;color:var(--muted);font-size:.9rem;text-align:center;padding:12px}
+  @media (max-width:700px), (max-height:500px) and (pointer:coarse){
+    html{scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%}
+    body{padding:0}
+    header{scroll-snap-align:start;padding:calc(20px + env(safe-area-inset-top)) 18px 18px}
+    header .sub{font-size:.82rem;margin-bottom:12px}
+    h2{display:none}
+    .grid{display:contents}
+    .cam{position:relative;isolation:isolate;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:#000;border:0;border-radius:0;scroll-snap-align:start;scroll-snap-stop:always}
+    .cam::before{content:"";position:absolute;inset:-40px;z-index:-1;background:var(--shot) center/cover;filter:blur(28px) brightness(.35)}
+    .cam img{width:100%;height:auto;max-height:100%;min-height:180px;aspect-ratio:auto;object-fit:contain;background:transparent}
+    .cam.err img{display:none}
+    .top{display:flex;justify-content:space-between;position:absolute;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 18px 24px;font-size:.8rem;color:#fff;background:linear-gradient(rgba(0,0,0,.65),transparent)}
+    .cam .body{position:absolute;left:0;right:0;bottom:0;padding:28px 18px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.8))}
+    .cam .name{font-size:1.15rem}
+    .cam .desc{font-size:.88rem;color:#d5dbe0}
+    .cam a.open{font-size:.9rem;padding:6px 0}
+    footer{scroll-snap-align:start;min-height:100vh;min-height:100svh;padding:24px 18px 40px}
+  }
+  @media (max-height:500px) and (pointer:coarse){
+    .cam img{height:100%}
+    .cam .desc{display:none}
+    .cam .body{padding-top:12px;padding-bottom:8px}
+  }
 </style>
 </head>
 <body>
 
+<header>
 <h1>Webcam meteo — Val Po</h1>
 <div class="sub">Fonte: Provincia di Cuneo (portale webcam istituzionale). URL diretti alle immagini, nessun sito/portale intermedio con pubblicità o tracciamento. Aggiornamento immagini ogni 5 minuti.</div>
 
 <button class="refresh" onclick="location.reload()">Aggiorna ora</button>
+</header>
 
 <h2>Crissolo</h2>
 <div class="grid">
   <div class="cam">
-    <img data-src="https://monvisoski.etinet.it/Monviso.jpg" alt="Crissolo - il Monviso da Pian della Regina">
+    <img data-src="https://monvisoski.etinet.it/Monviso.jpg" src="https://monvisoski.etinet.it/Monviso.jpg" alt="Crissolo - il Monviso da Pian della Regina">
     <div class="body">
       <div class="name">Crissolo</div>
       <div class="desc">Il Monviso da Pian della Regina</div>
@@ -47,7 +75,7 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://monvisoski.etinet.it/locanda.jpg" alt="Crissolo - Rifugio Pian della Regina">
+    <img data-src="https://monvisoski.etinet.it/locanda.jpg" src="https://monvisoski.etinet.it/locanda.jpg" alt="Crissolo - Rifugio Pian della Regina">
     <div class="body">
       <div class="name">Crissolo</div>
       <div class="desc">Rifugio Pian della Regina</div>
@@ -55,7 +83,7 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://www.comune.crissolo.cn.it/cgi-bin/webcam/webcam/current.jpg" alt="Crissolo - Piazza Umberto I">
+    <img data-src="https://www.comune.crissolo.cn.it/cgi-bin/webcam/webcam/current.jpg" src="https://www.comune.crissolo.cn.it/cgi-bin/webcam/webcam/current.jpg" alt="Crissolo - Piazza Umberto I">
     <div class="body">
       <div class="name">Crissolo</div>
       <div class="desc">Piazza Umberto I</div>
@@ -67,7 +95,7 @@
 <h2>Oncino</h2>
 <div class="grid">
   <div class="cam">
-    <img data-src="https://www.alpimedia.it/webcam/serre.jpg" alt="Oncino - Borgata Serre">
+    <img data-src="https://www.alpimedia.it/webcam/serre.jpg" src="https://www.alpimedia.it/webcam/serre.jpg" alt="Oncino - Borgata Serre">
     <div class="body">
       <div class="name">Oncino</div>
       <div class="desc">Borgata Serre</div>
@@ -75,15 +103,15 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://www.alpimedia.it/webcam/caus.jpg" alt="Oncino - Borgata Caus">
+    <img data-src="https://www.alpimedia.it/webcam/caus.jpg" src="https://www.alpimedia.it/webcam/caus.jpg" alt="Oncino - Borgata Caus">
     <div class="body">
-      <div class="name">Oncino</div>
-      <div class="desc">Borgata Caus</div>
+      <div class="name">Oncino <span class="badge">immagine non aggiornata</span></div>
+      <div class="desc">Borgata Caus — immagine ferma al 19/12/2026 16:25</div>
       <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/caus.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://www.alpimedia.com/webcam/Serre-monviso.jpg" alt="Oncino">
+    <img data-src="https://www.alpimedia.com/webcam/Serre-monviso.jpg" src="https://www.alpimedia.com/webcam/Serre-monviso.jpg" alt="Oncino">
     <div class="body">
       <div class="name">Oncino</div>
       <div class="desc">Vista Serre / Monviso</div>
@@ -91,7 +119,7 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://www.alpimedia.com/webcam/Bigorie-pistadafondo.jpg" alt="Oncino - Bigorie pista da fondo">
+    <img data-src="https://www.alpimedia.com/webcam/Bigorie-pistadafondo.jpg" src="https://www.alpimedia.com/webcam/Bigorie-pistadafondo.jpg" alt="Oncino - Bigorie pista da fondo">
     <div class="body">
       <div class="name">Oncino</div>
       <div class="desc">Bigorie, pista da fondo</div>
@@ -99,19 +127,19 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="http://www.alpimedia.it/webcam/foto001m.jpg" alt="Oncino - Vista Monviso">
+    <img data-src="https://www.alpimedia.it/webcam/foto001m.jpg" src="https://www.alpimedia.it/webcam/foto001m.jpg" alt="Oncino - Vista Monviso">
     <div class="body">
       <div class="name">Oncino</div>
       <div class="desc">Vista Monviso</div>
-      <div class="meta"><a class="open" href="http://www.alpimedia.it/webcam/foto001m.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/foto001m.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
   <div class="cam">
-    <img data-src="http://www.alpimedia.it/webcam/foto002m.jpg" alt="Oncino - La Vilo">
+    <img data-src="https://www.alpimedia.it/webcam/foto002m.jpg" src="https://www.alpimedia.it/webcam/foto002m.jpg" alt="Oncino - La Vilo">
     <div class="body">
       <div class="name">Oncino</div>
       <div class="desc">La Vilo</div>
-      <div class="meta"><a class="open" href="http://www.alpimedia.it/webcam/foto002m.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/foto002m.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
 </div>
@@ -119,11 +147,11 @@
 <h2>Ostana</h2>
 <div class="grid">
   <div class="cam">
-    <img data-src="http://www.meteoostana.altervista.org/webcam/current.jpg" alt="Ostana - Durandin">
+    <img data-src="https://images-webcams.windy.com/86/1387748286/current/full/1387748286.jpg" src="https://images-webcams.windy.com/86/1387748286/current/full/1387748286.jpg" alt="Ostana - Durandin">
     <div class="body">
       <div class="name">Ostana</div>
-      <div class="desc">Località Durandin — Agriturismo A Nostro Mizoun</div>
-      <div class="meta"><a class="open" href="http://www.meteoostana.altervista.org/webcam/current.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="desc">Località Durandin — Agriturismo A Nostro Mizoun (via mirror Windy, si aggiorna più di rado)</div>
+      <div class="meta"><a class="open" href="https://images-webcams.windy.com/86/1387748286/current/full/1387748286.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
 </div>
@@ -131,7 +159,7 @@
 <h2>Paesana</h2>
 <div class="grid">
   <div class="cam">
-    <img data-src="http://46.37.31.121/infogate.it/webcam-meteo/images/webcams/Ct01.jpg" alt="Paesana - Vista sul Monviso">
+    <img data-src="http://46.37.31.121/infogate.it/webcam-meteo/images/webcams/Ct01.jpg" src="http://46.37.31.121/infogate.it/webcam-meteo/images/webcams/Ct01.jpg" alt="Paesana - Vista sul Monviso">
     <div class="body">
       <div class="name">Paesana</div>
       <div class="desc">Vista sul Monviso</div>
@@ -139,7 +167,7 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://webcam.pianmune.it//system/uploads/otras/VistaConcaFontanone.jpg" alt="Paesana - Conca Fontanone">
+    <img data-src="https://webcam.pianmune.it//system/uploads/otras/VistaConcaFontanone.jpg" src="https://webcam.pianmune.it//system/uploads/otras/VistaConcaFontanone.jpg" alt="Paesana - Conca Fontanone">
     <div class="body">
       <div class="name">Paesana</div>
       <div class="desc">Vista Conca Fontanone (Pian Munè)</div>
@@ -147,7 +175,7 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://webcam.pianmune.it//system/uploads/otras/Seggiovia.jpg" alt="Paesana - Monte Seggiovia">
+    <img data-src="https://webcam.pianmune.it//system/uploads/otras/Seggiovia.jpg" src="https://webcam.pianmune.it//system/uploads/otras/Seggiovia.jpg" alt="Paesana - Monte Seggiovia">
     <div class="body">
       <div class="name">Paesana</div>
       <div class="desc">Monte Seggiovia (Pian Munè)</div>
@@ -155,7 +183,7 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://webcam.pianmune.it//system/uploads/otras/TappetoMonteSendua.jpg" alt="Paesana - Tappeto Sendua">
+    <img data-src="https://webcam.pianmune.it//system/uploads/otras/TappetoMonteSendua.jpg" src="https://webcam.pianmune.it//system/uploads/otras/TappetoMonteSendua.jpg" alt="Paesana - Tappeto Sendua">
     <div class="body">
       <div class="name">Paesana</div>
       <div class="desc">Tappeto Sendua (Pian Munè)</div>
@@ -163,7 +191,7 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://webcam.pianmune.it//system/uploads/otras/ColleGilba.jpg" alt="Paesana - Colle di Gilba">
+    <img data-src="https://webcam.pianmune.it//system/uploads/otras/ColleGilba.jpg" src="https://webcam.pianmune.it//system/uploads/otras/ColleGilba.jpg" alt="Paesana - Colle di Gilba">
     <div class="body">
       <div class="name">Paesana</div>
       <div class="desc">Pian Pilun — Colle di Gilba (Pian Munè)</div>
@@ -171,7 +199,7 @@
     </div>
   </div>
   <div class="cam">
-    <img data-src="https://webcam.pianmune.it//system/uploads/otras/Monviso.jpg" alt="Paesana - Punta Monviso">
+    <img data-src="https://webcam.pianmune.it//system/uploads/otras/Monviso.jpg" src="https://webcam.pianmune.it//system/uploads/otras/Monviso.jpg" alt="Paesana - Punta Monviso">
     <div class="body">
       <div class="name">Paesana</div>
       <div class="desc">Punta Monviso (Pian Munè)</div>
@@ -180,6 +208,7 @@
   </div>
 </div>
 
+<footer>
 <div class="note">
 Copertura attuale: Crissolo, Oncino, Ostana, Paesana — l'alta Val Po, dalla sorgente ai piedi del Monviso. Il tratto più a valle (Sanfront, Barge, Envie, verso la pianura) non è ancora incluso: nessuna fonte con URL diretto pulito trovata finora, solo portali con pubblicità/tracciamento.
 </div>
@@ -187,11 +216,46 @@ Copertura attuale: Crissolo, Oncino, Ostana, Paesana — l'alta Val Po, dalla so
 <div class="log">
 <h3>Log manutenzione</h3>
 <ul>
-  <li>20/08/2026 — Creazione pagina; lista verificata sulla fonte ufficiale Provincia di Cuneo (Crissolo, Oncino, Ostana, Paesana). Cercate Sanfront e Barge senza esito su fonti pulite.</li>
+  <li>24/12/2026 09:42 — Nuova vista per cellulare: una webcam per schermata, con scorrimento verso il basso; le ferme da tempo vanno in fondo. Controllate una per una tutte le 16 webcam: Ostana passata al mirror Windy (il vecchio indirizzo è fermo al 03/12), Caus ferma dal 19/12. Nessuna webcam nuova con immagine diretta trovata.</li>
 </ul>
 </div>
+</footer>
 
 <script>
+  const phone = matchMedia('(max-width:700px), (max-height:500px) and (pointer:coarse)').matches;
+  const cards = [...document.querySelectorAll('.cam')];
+  // nome della zona preso dal titolo di sezione
+  cards.forEach(c => {
+    let h = c.parentElement.previousElementSibling;
+    while (h && h.tagName !== 'H2') h = h.previousElementSibling;
+    c.dataset.zone = h ? h.textContent.split(' — ')[0] : '';
+  });
+  // sul telefono le webcam ferme da tempo vanno in fondo
+  if (phone) {
+    const last = [...document.querySelectorAll('.grid')].pop();
+    const old = document.createElement('div');
+    old.className = 'grid';
+    last.after(old);
+    cards.filter(c => 'ferma' in c.dataset).forEach(c => old.append(c));
+  }
+  const shown = [...document.querySelectorAll('.cam')];
+  shown.forEach((c, i) => {
+    const top = document.createElement('div');
+    top.className = 'top';
+    top.innerHTML = '<span></span><span></span>';
+    top.firstChild.textContent = c.dataset.zone;
+    top.lastChild.textContent = (i + 1) + ' / ' + shown.length;
+    const msg = document.createElement('div');
+    msg.className = 'msg';
+    msg.textContent = 'Immagine non disponibile qui: prova “apri originale”.';
+    const img = c.querySelector('img');
+    c.prepend(top);
+    img.after(msg);
+    img.addEventListener('load', () => { c.classList.remove('err'); c.style.setProperty('--shot', 'url("' + img.src + '")'); });
+    img.addEventListener('error', () => c.classList.add('err'));
+    // tocco sull'immagine: apre l'originale, da ingrandire con le dita
+    if (phone) img.addEventListener('click', () => window.open(c.querySelector('a.open').href, '_blank'));
+  });
   function refreshImages(){
     document.querySelectorAll('.cam img[data-src]').forEach(img => {
       const base = img.getAttribute('data-src');
