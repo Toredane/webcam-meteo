@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Webcam meteo — Val Pellice</title>
+<title>Webcam Val Pellice</title>
 <link rel="icon" type="image/png" href="icon-pellice.png">
 <link rel="apple-touch-icon" href="icon-pellice.png">
-<meta name="apple-mobile-web-app-title" content="Val Pellice">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Webcam Val Pellice">
 <style>
   :root{
     --bg:#14181c; --card:#1e242a; --text:#e8ecef; --muted:#9aa5ad; --accent:#5fb3ff; --border:#2a3138; --warn:#e0a83a;
@@ -64,13 +66,17 @@
   .valli{display:flex;gap:8px;margin-bottom:14px}
   .valli a,.valli span{padding:7px 14px;border-radius:999px;border:1px solid var(--border);font-size:.9rem;text-decoration:none;color:var(--accent)}
   .valli span{background:var(--accent);border-color:var(--accent);color:#0b0d0f;font-weight:600}
+  .testa{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .testa img{border-radius:13px;flex:none}
+  .testa small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+  .testa h1{margin:0;line-height:1.2}
 </style>
 </head>
 <body>
 
 <header>
 <nav class="valli"><span>Pellice</span><a href="webcam-val-chisone.html">Chisone</a><a href="webcam-val-po.html">Po</a></nav>
-<h1>Webcam meteo — Val Pellice</h1>
+<div class="testa"><img src="icon-pellice.png" alt="" width="56" height="56"><div><h1>Webcam Val Pellice</h1></div></div>
 <div class="sub">Fonte: Meteopinerolese.it (Centro Meteo Pinerolese), il portale che aggrega le webcam ufficiali della Val Pellice. URL diretti alle immagini, nessun sito/portale intermedio con pubblicità o tracciamento. Aggiornamento immagini ogni 5 minuti.</div>
 
 <button class="refresh" onclick="location.reload()">Aggiorna ora</button>
@@ -214,7 +220,7 @@ Copertura attuale: Angrogna, Bobbio Pellice, Torre Pellice, Villar Pellice, Ror�
 <div class="log">
 <h3>Log manutenzione</h3>
 <ul>
-  <li>01/01/2027 17:13 — Nuove icone per la Home con i profili di Vandalino, Albergian e Monviso.</li>
+  <li>01/01/2027 17:21 — App unica "Webcam Val Pellice": Chisone e Po sono pagine secondarie, ogni pagina ha la sua icona in testa.</li>
 </ul>
 </div>
 </footer>

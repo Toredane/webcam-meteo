@@ -1,0 +1,17 @@
+{
+  "name": "Webcam Val Pellice",
+  "short_name": "Webcam Val Pellice",
+  "lang": "it",
+  "start_url": "webcam-val-pellice.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14181c",
+  "theme_color": "#14181c",
+  "icons": [
+    {
+      "src": "icon-pellice.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
