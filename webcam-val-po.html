@@ -6,6 +6,7 @@
 <title>Val Po — Webcam Val Pellice</title>
 <link rel="icon" type="image/png" href="icon-po.png">
 <link rel="apple-touch-icon" href="icon-pellice.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Webcam Val Pellice">
@@ -80,6 +81,14 @@
   .menu button b{display:block;font-size:.95rem}
   .menu button small{display:block;color:var(--muted);font-size:.78rem}
   .menu button em{font-style:normal;color:var(--warn);font-size:.72rem;margin-left:6px}
+  #mappa{height:360px;max-width:520px;margin:0 0 14px;border:1px solid var(--border);border-radius:10px;isolation:isolate;background:var(--card)}
+  .pin{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#0b0d0f;border:2px solid #fff;font:700 12px/1 -apple-system,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+  .pin.ferma{background:#c3c9ce}
+  .scheda{color:#14181c}
+  .scheda p{margin:4px 0 8px;line-height:1.35}
+  .scheda img{display:block;width:100%;height:110px;object-fit:cover;margin-bottom:8px;border-radius:6px}
+  .scheda small{display:block;color:#66727b;margin-bottom:8px}
+  .scheda button{width:100%;background:#14181c;color:#fff;border:0;border-radius:8px;padding:9px;font:600 14px -apple-system,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -88,94 +97,67 @@
 <nav class="valli"><a href="webcam-val-pellice.html">Pellice</a><a href="webcam-val-chisone.html">Chisone</a><span>Po</span></nav>
 <div class="testa"><img src="icon-po.png" alt="" width="56" height="56"><div><small>Valle amica della Val Pellice</small><h1>Val Po</h1></div></div>
 <details class="menu"><summary>Tutte le webcam</summary><ol></ol></details>
+<div id="mappa" aria-label="Mappa delle webcam"></div>
 <div class="sub">Fonte: Provincia di Cuneo (portale webcam istituzionale). URL diretti alle immagini, nessun sito/portale intermedio con pubblicità o tracciamento. Aggiornamento immagini ogni 5 minuti.</div>
 
 <button class="refresh" onclick="location.reload()">Aggiorna ora</button>
 </header>
 
-<h2>Crissolo</h2>
+<h2>Paesana</h2>
 <div class="grid">
-  <div class="cam">
-    <img data-src="https://monvisoski.etinet.it/Monviso.jpg" src="https://monvisoski.etinet.it/Monviso.jpg" alt="Crissolo - il Monviso da Pian della Regina">
+  <div class="cam" data-pos="44.66978,7.25125" data-circa>
+    <img data-src="http://46.37.31.121/infogate.it/webcam-meteo/images/webcams/Ct01.jpg" src="http://46.37.31.121/infogate.it/webcam-meteo/images/webcams/Ct01.jpg" alt="Paesana - Vista sul Monviso">
     <div class="body">
-      <div class="name">Crissolo</div>
-      <div class="desc">Il Monviso da Pian della Regina</div>
-      <div class="meta"><a class="open" href="https://monvisoski.etinet.it/Monviso.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Paesana</div>
+      <div class="desc">Vista sul Monviso</div>
+      <div class="meta"><a class="open" href="http://46.37.31.121/infogate.it/webcam-meteo/images/webcams/Ct01.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://monvisoski.etinet.it/locanda.jpg" src="https://monvisoski.etinet.it/locanda.jpg" alt="Crissolo - Rifugio Pian della Regina">
+  <div class="cam" data-pos="44.64075,7.24031" data-circa>
+    <img data-src="https://webcam.pianmune.it//system/uploads/otras/VistaConcaFontanone.jpg" src="https://webcam.pianmune.it//system/uploads/otras/VistaConcaFontanone.jpg" alt="Paesana - Conca Fontanone">
     <div class="body">
-      <div class="name">Crissolo</div>
-      <div class="desc">Rifugio Pian della Regina</div>
-      <div class="meta"><a class="open" href="https://monvisoski.etinet.it/locanda.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Paesana</div>
+      <div class="desc">Vista Conca Fontanone (Pian Munè)</div>
+      <div class="meta"><a class="open" href="https://webcam.pianmune.it//system/uploads/otras/VistaConcaFontanone.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://www.comune.crissolo.cn.it/cgi-bin/webcam/webcam/current.jpg" src="https://www.comune.crissolo.cn.it/cgi-bin/webcam/webcam/current.jpg" alt="Crissolo - Piazza Umberto I">
+  <div class="cam" data-pos="44.63299,7.22677" data-circa>
+    <img data-src="https://webcam.pianmune.it//system/uploads/otras/Seggiovia.jpg" src="https://webcam.pianmune.it//system/uploads/otras/Seggiovia.jpg" alt="Paesana - Monte Seggiovia">
     <div class="body">
-      <div class="name">Crissolo</div>
-      <div class="desc">Piazza Umberto I</div>
-      <div class="meta"><a class="open" href="https://www.comune.crissolo.cn.it/cgi-bin/webcam/webcam/current.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Paesana</div>
+      <div class="desc">Monte Seggiovia (Pian Munè)</div>
+      <div class="meta"><a class="open" href="https://webcam.pianmune.it//system/uploads/otras/Seggiovia.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-</div>
-
-<h2>Oncino</h2>
-<div class="grid">
-  <div class="cam">
-    <img data-src="https://www.alpimedia.it/webcam/serre.jpg" src="https://www.alpimedia.it/webcam/serre.jpg" alt="Oncino - Borgata Serre">
+  <div class="cam" data-pos="44.64075,7.24031" data-circa>
+    <img data-src="https://webcam.pianmune.it//system/uploads/otras/TappetoMonteSendua.jpg" src="https://webcam.pianmune.it//system/uploads/otras/TappetoMonteSendua.jpg" alt="Paesana - Tappeto Sendua">
     <div class="body">
-      <div class="name">Oncino</div>
-      <div class="desc">Borgata Serre</div>
-      <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/serre.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Paesana</div>
+      <div class="desc">Tappeto Sendua (Pian Munè)</div>
+      <div class="meta"><a class="open" href="https://webcam.pianmune.it//system/uploads/otras/TappetoMonteSendua.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://www.alpimedia.it/webcam/caus.jpg" src="https://www.alpimedia.it/webcam/caus.jpg" alt="Oncino - Borgata Caus">
+  <div class="cam" data-pos="44.62469,7.25265" data-circa>
+    <img data-src="https://webcam.pianmune.it//system/uploads/otras/ColleGilba.jpg" src="https://webcam.pianmune.it//system/uploads/otras/ColleGilba.jpg" alt="Paesana - Colle di Gilba">
     <div class="body">
-      <div class="name">Oncino <span class="badge">immagine non aggiornata</span></div>
-      <div class="desc">Borgata Caus — immagine ferma al 19/12/2026 16:25</div>
-      <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/caus.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Paesana</div>
+      <div class="desc">Pian Pilun — Colle di Gilba (Pian Munè)</div>
+      <div class="meta"><a class="open" href="https://webcam.pianmune.it//system/uploads/otras/ColleGilba.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://www.alpimedia.com/webcam/Serre-monviso.jpg" src="https://www.alpimedia.com/webcam/Serre-monviso.jpg" alt="Oncino">
+  <div class="cam" data-pos="44.63299,7.22677" data-circa>
+    <img data-src="https://webcam.pianmune.it//system/uploads/otras/Monviso.jpg" src="https://webcam.pianmune.it//system/uploads/otras/Monviso.jpg" alt="Paesana - Punta Monviso">
     <div class="body">
-      <div class="name">Oncino</div>
-      <div class="desc">Vista Serre / Monviso</div>
-      <div class="meta"><a class="open" href="https://www.alpimedia.com/webcam/Serre-monviso.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://www.alpimedia.com/webcam/Bigorie-pistadafondo.jpg" src="https://www.alpimedia.com/webcam/Bigorie-pistadafondo.jpg" alt="Oncino - Bigorie pista da fondo">
-    <div class="body">
-      <div class="name">Oncino</div>
-      <div class="desc">Bigorie, pista da fondo</div>
-      <div class="meta"><a class="open" href="https://www.alpimedia.com/webcam/Bigorie-pistadafondo.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://www.alpimedia.it/webcam/foto001m.jpg" src="https://www.alpimedia.it/webcam/foto001m.jpg" alt="Oncino - Vista Monviso">
-    <div class="body">
-      <div class="name">Oncino</div>
-      <div class="desc">Vista Monviso</div>
-      <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/foto001m.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://www.alpimedia.it/webcam/foto002m.jpg" src="https://www.alpimedia.it/webcam/foto002m.jpg" alt="Oncino - La Vilo">
-    <div class="body">
-      <div class="name">Oncino</div>
-      <div class="desc">La Vilo</div>
-      <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/foto002m.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Paesana</div>
+      <div class="desc">Punta Monviso (Pian Munè)</div>
+      <div class="meta"><a class="open" href="https://webcam.pianmune.it//system/uploads/otras/Monviso.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
 </div>
 
 <h2>Ostana</h2>
 <div class="grid">
-  <div class="cam">
+  <div class="cam" data-pos="44.69252,7.18831" data-circa>
     <img data-src="https://images-webcams.windy.com/86/1387748286/current/full/1387748286.jpg" src="https://images-webcams.windy.com/86/1387748286/current/full/1387748286.jpg" alt="Ostana - Durandin">
     <div class="body">
       <div class="name">Ostana</div>
@@ -185,54 +167,82 @@
   </div>
 </div>
 
-<h2>Paesana</h2>
+<h2>Oncino</h2>
 <div class="grid">
-  <div class="cam">
-    <img data-src="http://46.37.31.121/infogate.it/webcam-meteo/images/webcams/Ct01.jpg" src="http://46.37.31.121/infogate.it/webcam-meteo/images/webcams/Ct01.jpg" alt="Paesana - Vista sul Monviso">
+  <div class="cam" data-pos="44.67076,7.20209" data-circa>
+    <img data-src="https://www.alpimedia.it/webcam/serre.jpg" src="https://www.alpimedia.it/webcam/serre.jpg" alt="Oncino - Borgata Serre">
     <div class="body">
-      <div class="name">Paesana</div>
-      <div class="desc">Vista sul Monviso</div>
-      <div class="meta"><a class="open" href="http://46.37.31.121/infogate.it/webcam-meteo/images/webcams/Ct01.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Oncino</div>
+      <div class="desc">Borgata Serre</div>
+      <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/serre.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://webcam.pianmune.it//system/uploads/otras/VistaConcaFontanone.jpg" src="https://webcam.pianmune.it//system/uploads/otras/VistaConcaFontanone.jpg" alt="Paesana - Conca Fontanone">
+  <div class="cam" data-pos="44.67076,7.20209" data-circa>
+    <img data-src="https://www.alpimedia.com/webcam/Serre-monviso.jpg" src="https://www.alpimedia.com/webcam/Serre-monviso.jpg" alt="Oncino">
     <div class="body">
-      <div class="name">Paesana</div>
-      <div class="desc">Vista Conca Fontanone (Pian Munè)</div>
-      <div class="meta"><a class="open" href="https://webcam.pianmune.it//system/uploads/otras/VistaConcaFontanone.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Oncino</div>
+      <div class="desc">Vista Serre / Monviso</div>
+      <div class="meta"><a class="open" href="https://www.alpimedia.com/webcam/Serre-monviso.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://webcam.pianmune.it//system/uploads/otras/Seggiovia.jpg" src="https://webcam.pianmune.it//system/uploads/otras/Seggiovia.jpg" alt="Paesana - Monte Seggiovia">
+  <div class="cam" data-pos="44.66575,7.19594" data-circa>
+    <img data-src="https://www.alpimedia.it/webcam/caus.jpg" src="https://www.alpimedia.it/webcam/caus.jpg" alt="Oncino - Borgata Caus">
     <div class="body">
-      <div class="name">Paesana</div>
-      <div class="desc">Monte Seggiovia (Pian Munè)</div>
-      <div class="meta"><a class="open" href="https://webcam.pianmune.it//system/uploads/otras/Seggiovia.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Oncino <span class="badge">immagine non aggiornata</span></div>
+      <div class="desc">Borgata Caus — immagine ferma al 19/12/2026 16:25</div>
+      <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/caus.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://webcam.pianmune.it//system/uploads/otras/TappetoMonteSendua.jpg" src="https://webcam.pianmune.it//system/uploads/otras/TappetoMonteSendua.jpg" alt="Paesana - Tappeto Sendua">
+  <div class="cam" data-pos="44.67626,7.19038" data-circa>
+    <img data-src="https://www.alpimedia.it/webcam/foto001m.jpg" src="https://www.alpimedia.it/webcam/foto001m.jpg" alt="Oncino - Vista Monviso">
     <div class="body">
-      <div class="name">Paesana</div>
-      <div class="desc">Tappeto Sendua (Pian Munè)</div>
-      <div class="meta"><a class="open" href="https://webcam.pianmune.it//system/uploads/otras/TappetoMonteSendua.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Oncino</div>
+      <div class="desc">Vista Monviso</div>
+      <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/foto001m.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://webcam.pianmune.it//system/uploads/otras/ColleGilba.jpg" src="https://webcam.pianmune.it//system/uploads/otras/ColleGilba.jpg" alt="Paesana - Colle di Gilba">
+  <div class="cam" data-pos="44.67626,7.19038" data-circa>
+    <img data-src="https://www.alpimedia.it/webcam/foto002m.jpg" src="https://www.alpimedia.it/webcam/foto002m.jpg" alt="Oncino - La Vilo">
     <div class="body">
-      <div class="name">Paesana</div>
-      <div class="desc">Pian Pilun — Colle di Gilba (Pian Munè)</div>
-      <div class="meta"><a class="open" href="https://webcam.pianmune.it//system/uploads/otras/ColleGilba.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Oncino</div>
+      <div class="desc">La Vilo</div>
+      <div class="meta"><a class="open" href="https://www.alpimedia.it/webcam/foto002m.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://webcam.pianmune.it//system/uploads/otras/Monviso.jpg" src="https://webcam.pianmune.it//system/uploads/otras/Monviso.jpg" alt="Paesana - Punta Monviso">
+  <div class="cam" data-pos="44.64735,7.1791" data-circa>
+    <img data-src="https://www.alpimedia.com/webcam/Bigorie-pistadafondo.jpg" src="https://www.alpimedia.com/webcam/Bigorie-pistadafondo.jpg" alt="Oncino - Bigorie pista da fondo">
     <div class="body">
-      <div class="name">Paesana</div>
-      <div class="desc">Punta Monviso (Pian Munè)</div>
-      <div class="meta"><a class="open" href="https://webcam.pianmune.it//system/uploads/otras/Monviso.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Oncino</div>
+      <div class="desc">Bigorie, pista da fondo</div>
+      <div class="meta"><a class="open" href="https://www.alpimedia.com/webcam/Bigorie-pistadafondo.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+</div>
+
+<h2>Crissolo</h2>
+<div class="grid">
+  <div class="cam" data-pos="44.70306,7.1197" data-circa>
+    <img data-src="https://www.comune.crissolo.cn.it/cgi-bin/webcam/webcam/current.jpg" src="https://www.comune.crissolo.cn.it/cgi-bin/webcam/webcam/current.jpg" alt="Crissolo - Piazza Umberto I">
+    <div class="body">
+      <div class="name">Crissolo</div>
+      <div class="desc">Piazza Umberto I</div>
+      <div class="meta"><a class="open" href="https://www.comune.crissolo.cn.it/cgi-bin/webcam/webcam/current.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="44.70023,7.11778">
+    <img data-src="https://monvisoski.etinet.it/locanda.jpg" src="https://monvisoski.etinet.it/locanda.jpg" alt="Crissolo - Rifugio Pian della Regina">
+    <div class="body">
+      <div class="name">Crissolo</div>
+      <div class="desc">Rifugio Pian della Regina</div>
+      <div class="meta"><a class="open" href="https://monvisoski.etinet.it/locanda.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="44.70023,7.11778">
+    <img data-src="https://monvisoski.etinet.it/Monviso.jpg" src="https://monvisoski.etinet.it/Monviso.jpg" alt="Crissolo - il Monviso da Pian della Regina">
+    <div class="body">
+      <div class="name">Crissolo</div>
+      <div class="desc">Il Monviso da Pian della Regina</div>
+      <div class="meta"><a class="open" href="https://monvisoski.etinet.it/Monviso.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
 </div>
@@ -245,7 +255,7 @@ Copertura attuale: Crissolo, Oncino, Ostana, Paesana — l'alta Val Po, dalla so
 <div class="log">
 <h3>Log manutenzione</h3>
 <ul>
-  <li>01/01/2027 17:28 — In alto nome della webcam e contatore; elenco a tendina per saltare a una webcam.</li>
+  <li>01/01/2027 17:35 — Aggiunta la mappa delle webcam; ordine dal fondovalle all'alta valle.</li>
 </ul>
 </div>
 </footer>
@@ -320,6 +330,8 @@ Copertura attuale: Crissolo, Oncino, Ostana, Paesana — l'alta Val Po, dalla so
   refreshImages();
   setInterval(refreshImages, 5 * 60 * 1000);
 </script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="mappa.js"></script>
 
 </body>
 </html>

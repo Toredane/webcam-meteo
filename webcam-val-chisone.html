@@ -6,6 +6,7 @@
 <title>Val Chisone, Germanasca e Sangone — Webcam Val Pellice</title>
 <link rel="icon" type="image/png" href="icon-chisone.png">
 <link rel="apple-touch-icon" href="icon-pellice.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Webcam Val Pellice">
@@ -85,6 +86,14 @@
   .menu button b{display:block;font-size:.95rem}
   .menu button small{display:block;color:var(--muted);font-size:.78rem}
   .menu button em{font-style:normal;color:var(--warn);font-size:.72rem;margin-left:6px}
+  #mappa{height:360px;max-width:520px;margin:0 0 14px;border:1px solid var(--border);border-radius:10px;isolation:isolate;background:var(--card)}
+  .pin{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#0b0d0f;border:2px solid #fff;font:700 12px/1 -apple-system,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+  .pin.ferma{background:#c3c9ce}
+  .scheda{color:#14181c}
+  .scheda p{margin:4px 0 8px;line-height:1.35}
+  .scheda img{display:block;width:100%;height:110px;object-fit:cover;margin-bottom:8px;border-radius:6px}
+  .scheda small{display:block;color:#66727b;margin-bottom:8px}
+  .scheda button{width:100%;background:#14181c;color:#fff;border:0;border-radius:8px;padding:9px;font:600 14px -apple-system,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -93,6 +102,7 @@
 <nav class="valli"><a href="webcam-val-pellice.html">Pellice</a><span>Chisone</span><a href="webcam-val-po.html">Po</a></nav>
 <div class="testa"><img src="icon-chisone.png" alt="" width="56" height="56"><div><small>Valle amica della Val Pellice</small><h1>Val Chisone, Germanasca e Sangone</h1></div></div>
 <details class="menu"><summary>Tutte le webcam</summary><ol></ol></details>
+<div id="mappa" aria-label="Mappa delle webcam"></div>
 <div class="sub">Fonte: Meteopinerolese.it (Centro Meteo Pinerolese), il portale che aggrega le webcam ufficiali delle Valli Chisone, Germanasca e Sangone. URL diretti alle immagini, nessun sito/portale intermedio con pubblicità o tracciamento. Aggiornamento immagini ogni 5 minuti.</div>
 
 <button class="refresh" onclick="location.reload()">Aggiorna ora</button>
@@ -100,95 +110,7 @@
 
 <h2>Val Chisone — immagine diretta (embeddabile)</h2>
 <div class="grid" id="live-grid">
-  <div class="cam" data-ferma>
-    <img data-src="https://www.dariogeographic.it/webcam1.jpg" src="https://www.dariogeographic.it/webcam1.jpg" alt="Villar Perosa - San Germano e Gran Truc">
-    <div class="body">
-      <div class="name">Villar Perosa <span class="badge">immagine non aggiornata</span></div>
-      <div class="desc">Vista verso San Germano e il Gran Truc — immagine ferma al 29/03/2022</div>
-      <div class="meta"><a class="open" href="https://www.dariogeographic.it/webcam1.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="http://www.valchisone.it/web/valchi1.jpg" src="http://www.valchisone.it/web/valchi1.jpg" alt="Villar Perosa - Bocciarda">
-    <div class="body">
-      <div class="name">Villar Perosa <span class="badge">immagine non aggiornata</span></div>
-      <div class="desc">Vista verso Bocciarda — immagine ferma al 23/12/2026 08:12</div>
-      <div class="meta"><a class="open" href="http://www.valchisone.it/web/valchi1.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://www.comune.perosaargentina.to.it/cgi-bin/webcam/Perosa_Argentina.jpg" src="https://www.comune.perosaargentina.to.it/cgi-bin/webcam/Perosa_Argentina.jpg" alt="Perosa Argentina">
-    <div class="body">
-      <div class="name">Perosa Argentina</div>
-      <div class="desc">Vista verso l'imbocco della Val Germanasca</div>
-      <div class="meta"><a class="open" href="https://www.comune.perosaargentina.to.it/cgi-bin/webcam/Perosa_Argentina.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://content.meteobridge.com/cam/f97a6ef524f988b8bd57046d54f61216/camplus.jpg" src="https://content.meteobridge.com/cam/f97a6ef524f988b8bd57046d54f61216/camplus.jpg" alt="Perosa Argentina - Parco della Pace">
-    <div class="body">
-      <div class="name">Perosa Argentina</div>
-      <div class="desc">Vista dal Parco della Pace</div>
-      <div class="meta"><a class="open" href="https://content.meteobridge.com/cam/f97a6ef524f988b8bd57046d54f61216/camplus.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://content.meteobridge.com/cam/fea7bc6148be4c0a928ec83751d0b53b/camplus.jpg" src="https://content.meteobridge.com/cam/fea7bc6148be4c0a928ec83751d0b53b/camplus.jpg" alt="Roure - Villaretto">
-    <div class="body">
-      <div class="name">Roure</div>
-      <div class="desc">Vista su Villaretto (AIB Roure 2)</div>
-      <div class="meta"><a class="open" href="https://content.meteobridge.com/cam/fea7bc6148be4c0a928ec83751d0b53b/camplus.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://webcam.soluzionimeteo.it/roure/webcam.jpg" src="https://webcam.soluzionimeteo.it/roure/webcam.jpg" alt="Roure - verso Seleiraut">
-    <div class="body">
-      <div class="name">Roure</div>
-      <div class="desc">AIB Roure 1 — puntamento Seleiraut (Protezione Civile di Roure)</div>
-      <div class="meta"><a class="open" href="https://webcam.soluzionimeteo.it/roure/webcam.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://www.rifugioselleries.it/webcam/selleries_fronte.jpg" src="https://www.rifugioselleries.it/webcam/selleries_fronte.jpg" alt="Roure - Rifugio Selleries">
-    <div class="body">
-      <div class="name">Roure <span class="badge">nuova</span></div>
-      <div class="desc">Rifugio Selleries, cappella e vista verso valle</div>
-      <div class="meta"><a class="open" href="https://www.rifugioselleries.it/webcam/selleries_fronte.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://www.rifugioselleries.it/webcam/selleries_retro.jpg" src="https://www.rifugioselleries.it/webcam/selleries_retro.jpg" alt="Roure - Conca del Selleries">
-    <div class="body">
-      <div class="name">Roure <span class="badge">nuova</span></div>
-      <div class="desc">Conca del Selleries, dietro il rifugio</div>
-      <div class="meta"><a class="open" href="https://www.rifugioselleries.it/webcam/selleries_retro.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam" data-ferma>
-    <img data-src="http://www.meteosystem.com/webcam/fenestrelle/pequerel.jpg" src="http://www.meteosystem.com/webcam/fenestrelle/pequerel.jpg" alt="Fenestrelle - Pequerel">
-    <div class="body">
-      <div class="name">Fenestrelle <span class="badge">immagine non aggiornata</span></div>
-      <div class="desc">Pequerel, vista verso monte — immagine ferma al 02/10/2026</div>
-      <div class="meta"><a class="open" href="http://www.meteosystem.com/webcam/fenestrelle/pequerel.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://images-webcams.windy.com/71/1636917471/current/full/1636917471.jpg" src="https://images-webcams.windy.com/71/1636917471/current/full/1636917471.jpg" alt="Fenestrelle - Forte di Fenestrelle">
-    <div class="body">
-      <div class="name">Fenestrelle</div>
-      <div class="desc">Veduta dal Forte di Fenestrelle (via mirror Windy)</div>
-      <div class="meta"><a class="open" href="https://images-webcams.windy.com/71/1636917471/current/full/1636917471.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://falcovivo.altervista.org/webcam3/webcam.php" src="https://falcovivo.altervista.org/webcam3/webcam.php" alt="Pinasca - Monte Cucetto">
-    <div class="body">
-      <div class="name">Pinasca</div>
-      <div class="desc">Monte Cucetto, vista sulla Val Chisone — colma la lacuna segnalata in precedenza</div>
-      <div class="meta"><a class="open" href="https://falcovivo.altervista.org/webcam3/webcam.php" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
+  <div class="cam" data-pos="44.91906,7.25029" data-circa>
     <img data-src="https://villarperosameteo.altervista.org/capture1.jpg" src="https://villarperosameteo.altervista.org/capture1.jpg" alt="Villar Perosa - vista dall'alto">
     <div class="body">
       <div class="name">Villar Perosa</div>
@@ -196,39 +118,79 @@
       <div class="meta"><a class="open" href="https://villarperosameteo.altervista.org/capture1.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://webcam.bandablu.it/memfs/1cf800e6-cbe0-4c6e-b158-379070284f17.jpg" src="https://webcam.bandablu.it/memfs/1cf800e6-cbe0-4c6e-b158-379070284f17.jpg" alt="Pragelato - Centro Fondo Pista">
+  <div class="cam" data-pos="44.91906,7.25029" data-circa>
+    <img data-src="http://www.valchisone.it/web/valchi1.jpg" src="http://www.valchisone.it/web/valchi1.jpg" alt="Villar Perosa - Bocciarda">
     <div class="body">
-      <div class="name">Pragelato</div>
-      <div class="desc">Centro Sci di Fondo (Plan)</div>
-      <div class="meta"><a class="open" href="https://webcam.bandablu.it/memfs/1cf800e6-cbe0-4c6e-b158-379070284f17.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Villar Perosa <span class="badge">immagine non aggiornata</span></div>
+      <div class="desc">Vista verso Bocciarda — immagine ferma al 23/12/2026 08:12</div>
+      <div class="meta"><a class="open" href="http://www.valchisone.it/web/valchi1.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://webcam.bandablu.it/memfs/dabc50a3-0b90-409e-aa2f-6b0b3d5031d5.jpg" src="https://webcam.bandablu.it/memfs/dabc50a3-0b90-409e-aa2f-6b0b3d5031d5.jpg" alt="Pragelato - Trampolini olimpici (Rivet)">
+  <div class="cam" data-pos="44.97657,7.24064">
+    <img data-src="https://falcovivo.altervista.org/webcam3/webcam.php" src="https://falcovivo.altervista.org/webcam3/webcam.php" alt="Pinasca - Monte Cucetto">
     <div class="body">
-      <div class="name">Pragelato</div>
-      <div class="desc">Trampolini olimpici, Rivet (Pragelato Museo)</div>
-      <div class="meta"><a class="open" href="https://webcam.bandablu.it/memfs/dabc50a3-0b90-409e-aa2f-6b0b3d5031d5.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Pinasca</div>
+      <div class="desc">Monte Cucetto, vista sulla Val Chisone — colma la lacuna segnalata in precedenza</div>
+      <div class="meta"><a class="open" href="https://falcovivo.altervista.org/webcam3/webcam.php" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://webcam.torinometeo.org/api/webcams/32/last/" src="https://webcam.torinometeo.org/api/webcams/32/last/" alt="Pragelato - Villardamond">
+  <div class="cam" data-pos="44.95744,7.19091" data-circa>
+    <img data-src="https://content.meteobridge.com/cam/f97a6ef524f988b8bd57046d54f61216/camplus.jpg" src="https://content.meteobridge.com/cam/f97a6ef524f988b8bd57046d54f61216/camplus.jpg" alt="Perosa Argentina - Parco della Pace">
     <div class="body">
-      <div class="name">Pragelato</div>
-      <div class="desc">Borgata Villardamond, vista verso la Val Troncea (rete Torinometeo)</div>
-      <div class="meta"><a class="open" href="https://webcam.torinometeo.org/api/webcams/32/last/" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Perosa Argentina</div>
+      <div class="desc">Vista dal Parco della Pace</div>
+      <div class="meta"><a class="open" href="https://content.meteobridge.com/cam/f97a6ef524f988b8bd57046d54f61216/camplus.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://www.rifugiolagodellerane.it/webcam/lagorane2.jpg" src="https://www.rifugiolagodellerane.it/webcam/lagorane2.jpg" alt="Usseaux - Lago delle Rane verso colle delle Finestre">
+  <div class="cam" data-pos="44.95744,7.19091" data-circa>
+    <img data-src="https://www.comune.perosaargentina.to.it/cgi-bin/webcam/Perosa_Argentina.jpg" src="https://www.comune.perosaargentina.to.it/cgi-bin/webcam/Perosa_Argentina.jpg" alt="Perosa Argentina">
     <div class="body">
-      <div class="name">Usseaux</div>
-      <div class="desc">Lago delle Rane, vista verso il Colle delle Finestre</div>
-      <div class="meta"><a class="open" href="https://www.rifugiolagodellerane.it/webcam/lagorane2.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+      <div class="name">Perosa Argentina</div>
+      <div class="desc">Vista verso l'imbocco della Val Germanasca</div>
+      <div class="meta"><a class="open" href="https://www.comune.perosaargentina.to.it/cgi-bin/webcam/Perosa_Argentina.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
+  <div class="cam" data-pos="45.00141,7.12943" data-circa>
+    <img data-src="https://webcam.soluzionimeteo.it/roure/webcam.jpg" src="https://webcam.soluzionimeteo.it/roure/webcam.jpg" alt="Roure - verso Seleiraut">
+    <div class="body">
+      <div class="name">Roure</div>
+      <div class="desc">AIB Roure 1 — puntamento Seleiraut (Protezione Civile di Roure)</div>
+      <div class="meta"><a class="open" href="https://webcam.soluzionimeteo.it/roure/webcam.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="45.01704,7.11547" data-circa>
+    <img data-src="https://content.meteobridge.com/cam/fea7bc6148be4c0a928ec83751d0b53b/camplus.jpg" src="https://content.meteobridge.com/cam/fea7bc6148be4c0a928ec83751d0b53b/camplus.jpg" alt="Roure - Villaretto">
+    <div class="body">
+      <div class="name">Roure</div>
+      <div class="desc">Vista su Villaretto (AIB Roure 2)</div>
+      <div class="meta"><a class="open" href="https://content.meteobridge.com/cam/fea7bc6148be4c0a928ec83751d0b53b/camplus.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="45.0476,7.12048">
+    <img data-src="https://www.rifugioselleries.it/webcam/selleries_fronte.jpg" src="https://www.rifugioselleries.it/webcam/selleries_fronte.jpg" alt="Roure - Rifugio Selleries">
+    <div class="body">
+      <div class="name">Roure <span class="badge">nuova</span></div>
+      <div class="desc">Rifugio Selleries, cappella e vista verso valle</div>
+      <div class="meta"><a class="open" href="https://www.rifugioselleries.it/webcam/selleries_fronte.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="45.0476,7.12048">
+    <img data-src="https://www.rifugioselleries.it/webcam/selleries_retro.jpg" src="https://www.rifugioselleries.it/webcam/selleries_retro.jpg" alt="Roure - Conca del Selleries">
+    <div class="body">
+      <div class="name">Roure <span class="badge">nuova</span></div>
+      <div class="desc">Conca del Selleries, dietro il rifugio</div>
+      <div class="meta"><a class="open" href="https://www.rifugioselleries.it/webcam/selleries_retro.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="45.02953,7.06117">
+    <img data-src="https://images-webcams.windy.com/71/1636917471/current/full/1636917471.jpg" src="https://images-webcams.windy.com/71/1636917471/current/full/1636917471.jpg" alt="Fenestrelle - Forte di Fenestrelle">
+    <div class="body">
+      <div class="name">Fenestrelle</div>
+      <div class="desc">Veduta dal Forte di Fenestrelle (via mirror Windy)</div>
+      <div class="meta"><a class="open" href="https://images-webcams.windy.com/71/1636917471/current/full/1636917471.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="45.06402,7.03096">
     <img data-src="https://www.rifugiolagodellerane.it/webcam/lagorane1.jpg" src="https://www.rifugiolagodellerane.it/webcam/lagorane1.jpg" alt="Usseaux - Lago delle Rane verso valle">
     <div class="body">
       <div class="name">Usseaux</div>
@@ -236,7 +198,55 @@
       <div class="meta"><a class="open" href="https://www.rifugiolagodellerane.it/webcam/lagorane1.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam" data-ferma>
+  <div class="cam" data-pos="45.06402,7.03096">
+    <img data-src="https://www.rifugiolagodellerane.it/webcam/lagorane2.jpg" src="https://www.rifugiolagodellerane.it/webcam/lagorane2.jpg" alt="Usseaux - Lago delle Rane verso colle delle Finestre">
+    <div class="body">
+      <div class="name">Usseaux</div>
+      <div class="desc">Lago delle Rane, vista verso il Colle delle Finestre</div>
+      <div class="meta"><a class="open" href="https://www.rifugiolagodellerane.it/webcam/lagorane2.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="45.00717,6.93909">
+    <img data-src="https://webcam.bandablu.it/memfs/dabc50a3-0b90-409e-aa2f-6b0b3d5031d5.jpg" src="https://webcam.bandablu.it/memfs/dabc50a3-0b90-409e-aa2f-6b0b3d5031d5.jpg" alt="Pragelato - Trampolini olimpici (Rivet)">
+    <div class="body">
+      <div class="name">Pragelato</div>
+      <div class="desc">Trampolini olimpici, Rivet (Pragelato Museo)</div>
+      <div class="meta"><a class="open" href="https://webcam.bandablu.it/memfs/dabc50a3-0b90-409e-aa2f-6b0b3d5031d5.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="45.00052,6.91754" data-circa>
+    <img data-src="https://webcam.torinometeo.org/api/webcams/32/last/" src="https://webcam.torinometeo.org/api/webcams/32/last/" alt="Pragelato - Villardamond">
+    <div class="body">
+      <div class="name">Pragelato</div>
+      <div class="desc">Borgata Villardamond, vista verso la Val Troncea (rete Torinometeo)</div>
+      <div class="meta"><a class="open" href="https://webcam.torinometeo.org/api/webcams/32/last/" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="44.99268,6.91947" data-circa>
+    <img data-src="https://webcam.bandablu.it/memfs/1cf800e6-cbe0-4c6e-b158-379070284f17.jpg" src="https://webcam.bandablu.it/memfs/1cf800e6-cbe0-4c6e-b158-379070284f17.jpg" alt="Pragelato - Centro Fondo Pista">
+    <div class="body">
+      <div class="name">Pragelato</div>
+      <div class="desc">Centro Sci di Fondo (Plan)</div>
+      <div class="meta"><a class="open" href="https://webcam.bandablu.it/memfs/1cf800e6-cbe0-4c6e-b158-379070284f17.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="44.91906,7.25029" data-circa data-ferma>
+    <img data-src="https://www.dariogeographic.it/webcam1.jpg" src="https://www.dariogeographic.it/webcam1.jpg" alt="Villar Perosa - San Germano e Gran Truc">
+    <div class="body">
+      <div class="name">Villar Perosa <span class="badge">immagine non aggiornata</span></div>
+      <div class="desc">Vista verso San Germano e il Gran Truc — immagine ferma al 29/03/2022</div>
+      <div class="meta"><a class="open" href="https://www.dariogeographic.it/webcam1.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="45.04656,7.06615" data-circa data-ferma>
+    <img data-src="http://www.meteosystem.com/webcam/fenestrelle/pequerel.jpg" src="http://www.meteosystem.com/webcam/fenestrelle/pequerel.jpg" alt="Fenestrelle - Pequerel">
+    <div class="body">
+      <div class="name">Fenestrelle <span class="badge">immagine non aggiornata</span></div>
+      <div class="desc">Pequerel, vista verso monte — immagine ferma al 02/10/2026</div>
+      <div class="meta"><a class="open" href="http://www.meteosystem.com/webcam/fenestrelle/pequerel.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="44.98876,6.91376" data-circa data-ferma>
     <img data-src="https://www.comune.pragelato.to.it/wcam/image3.jpg" src="https://www.comune.pragelato.to.it/wcam/image3.jpg" alt="Pragelato - Val Troncea">
     <div class="body">
       <div class="name">Pragelato <span class="badge">immagine non aggiornata</span></div>
@@ -248,7 +258,7 @@
 
 <h2>Val Germanasca — immagine diretta (embeddabile)</h2>
 <div class="grid">
-  <div class="cam">
+  <div class="cam" data-pos="44.93826,7.11464" data-circa>
     <img data-src="https://www.comune.perrero.to.it/cgi-bin/webcam/perrero_grande.jpg" src="https://www.comune.perrero.to.it/cgi-bin/webcam/perrero_grande.jpg" alt="Perrero - centro paese">
     <div class="body">
       <div class="name">Perrero</div>
@@ -256,23 +266,7 @@
       <div class="meta"><a class="open" href="https://www.comune.perrero.to.it/cgi-bin/webcam/perrero_grande.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
-    <img data-src="https://www.praliskiarea.com/webcam/bricrond.jpg" src="https://www.praliskiarea.com/webcam/bricrond.jpg" alt="Prali - panorama dal Bric Rond">
-    <div class="body">
-      <div class="name">Prali</div>
-      <div class="desc">Panorama dal Bric Rond (2540m) — Prali Ski Area</div>
-      <div class="meta"><a class="open" href="https://www.praliskiarea.com/webcam/bricrond.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
-    <img data-src="https://www.praliskiarea.com/webcam/capannina.jpg" src="https://www.praliskiarea.com/webcam/capannina.jpg" alt="Prali - Bric Rond dalla Capannina">
-    <div class="body">
-      <div class="name">Prali</div>
-      <div class="desc">Il Bric Rond e il Cappel di Envie, vista dalla Capannina</div>
-      <div class="meta"><a class="open" href="https://www.praliskiarea.com/webcam/capannina.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
+  <div class="cam" data-pos="44.88473,7.04634" data-circa>
     <img data-src="https://www.praliskiarea.com/webcam/malzat.jpg" src="https://www.praliskiarea.com/webcam/malzat.jpg" alt="Prali Malzat - partenza seggiovia">
     <div class="body">
       <div class="name">Prali</div>
@@ -280,19 +274,27 @@
       <div class="meta"><a class="open" href="https://www.praliskiarea.com/webcam/malzat.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
+  <div class="cam" data-pos="44.87378,7.06198">
+    <img data-src="https://www.praliskiarea.com/webcam/capannina.jpg" src="https://www.praliskiarea.com/webcam/capannina.jpg" alt="Prali - Bric Rond dalla Capannina">
+    <div class="body">
+      <div class="name">Prali</div>
+      <div class="desc">Il Bric Rond e il Cappel di Envie, vista dalla Capannina</div>
+      <div class="meta"><a class="open" href="https://www.praliskiarea.com/webcam/capannina.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="44.86951,7.07186">
+    <img data-src="https://www.praliskiarea.com/webcam/bricrond.jpg" src="https://www.praliskiarea.com/webcam/bricrond.jpg" alt="Prali - panorama dal Bric Rond">
+    <div class="body">
+      <div class="name">Prali</div>
+      <div class="desc">Panorama dal Bric Rond (2540m) — Prali Ski Area</div>
+      <div class="meta"><a class="open" href="https://www.praliskiarea.com/webcam/bricrond.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
 </div>
 
 <h2>Val Sangone — immagine diretta (embeddabile)</h2>
 <div class="grid">
-  <div class="cam" data-ferma>
-    <img data-src="https://images-webcams.windy.com/73/1558161873/current/full/1558161873.jpg" src="https://images-webcams.windy.com/73/1558161873/current/full/1558161873.jpg" alt="Coazze - Rifugio Fontana Mura">
-    <div class="body">
-      <div class="name">Coazze <span class="badge">immagine non aggiornata</span></div>
-      <div class="desc">Vista dal Rifugio Fontana Mura — immagine ferma al 16/09/2026 (via mirror Windy)</div>
-      <div class="meta"><a class="open" href="https://images-webcams.windy.com/73/1558161873/current/full/1558161873.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
-    </div>
-  </div>
-  <div class="cam">
+  <div class="cam" data-pos="45.00376,7.23853">
     <img data-src="https://images-webcams.windy.com/81/1610063381/current/full/1610063381.jpg" src="https://images-webcams.windy.com/81/1610063381/current/full/1610063381.jpg" alt="Coazze - Punta dell'Aquila">
     <div class="body">
       <div class="name">Coazze</div>
@@ -300,7 +302,7 @@
       <div class="meta"><a class="open" href="https://images-webcams.windy.com/81/1610063381/current/full/1610063381.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam">
+  <div class="cam" data-pos="45.04087,7.19023" data-circa>
     <img data-src="https://www.rifugiobalma.it/webcamvalle/cam1balma.jpg" src="https://www.rifugiobalma.it/webcamvalle/cam1balma.jpg" alt="Coazze - Rifugio Balma, vista a valle">
     <div class="body">
       <div class="name">Coazze</div>
@@ -308,7 +310,15 @@
       <div class="meta"><a class="open" href="https://www.rifugiobalma.it/webcamvalle/cam1balma.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
     </div>
   </div>
-  <div class="cam" data-ferma>
+  <div class="cam" data-pos="45.01817,7.18715" data-ferma>
+    <img data-src="https://images-webcams.windy.com/73/1558161873/current/full/1558161873.jpg" src="https://images-webcams.windy.com/73/1558161873/current/full/1558161873.jpg" alt="Coazze - Rifugio Fontana Mura">
+    <div class="body">
+      <div class="name">Coazze <span class="badge">immagine non aggiornata</span></div>
+      <div class="desc">Vista dal Rifugio Fontana Mura — immagine ferma al 16/09/2026 (via mirror Windy)</div>
+      <div class="meta"><a class="open" href="https://images-webcams.windy.com/73/1558161873/current/full/1558161873.jpg" target="_blank">apri originale ↗</a><span class="ts"></span></div>
+    </div>
+  </div>
+  <div class="cam" data-pos="45.04087,7.19023" data-circa data-ferma>
     <img data-src="https://images-webcams.windy.com/30/1684332830/current/full/1684332830.jpg" src="https://images-webcams.windy.com/30/1684332830/current/full/1684332830.jpg" alt="Coazze - Rifugio Balma, vista a monte">
     <div class="body">
       <div class="name">Coazze <span class="badge">immagine non aggiornata</span></div>
@@ -332,7 +342,7 @@ Copertura attuale: Villar Perosa (2 cam), Perosa Argentina (2 cam), Roure (4 cam
 <div class="log">
 <h3>Log manutenzione</h3>
 <ul>
-  <li>01/01/2027 17:28 — In alto nome della webcam e contatore; elenco a tendina per saltare a una webcam.</li>
+  <li>01/01/2027 17:35 — Aggiunta la mappa delle webcam; ordine dal fondovalle all'alta valle.</li>
 </ul>
 </div>
 </footer>
@@ -407,6 +417,8 @@ Copertura attuale: Villar Perosa (2 cam), Perosa Argentina (2 cam), Roure (4 cam
   refreshImages();
   setInterval(refreshImages, 5 * 60 * 1000);
 </script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="mappa.js"></script>
 
 </body>
 </html>
