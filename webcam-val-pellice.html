@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Webcam meteo — Val Pellice</title>
+<link rel="icon" type="image/png" href="icon-pellice.png">
+<link rel="apple-touch-icon" href="icon-pellice.png">
+<meta name="apple-mobile-web-app-title" content="Val Pellice">
 <style>
   :root{
     --bg:#14181c; --card:#1e242a; --text:#e8ecef; --muted:#9aa5ad; --accent:#5fb3ff; --border:#2a3138; --warn:#e0a83a;
@@ -36,13 +39,13 @@
   .top,.msg{display:none}
   .cam.err .msg{display:block;color:var(--muted);font-size:.9rem;text-align:center;padding:12px}
   @media (max-width:700px), (max-height:500px) and (pointer:coarse){
-    html{scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%}
+    html{-webkit-text-size-adjust:100%}
     body{padding:0}
-    header{scroll-snap-align:start;padding:calc(20px + env(safe-area-inset-top)) 18px 18px}
+    header{padding:calc(20px + env(safe-area-inset-top)) 18px 18px}
     header .sub{font-size:.82rem;margin-bottom:12px}
     h2{display:none}
     .grid{display:contents}
-    .cam{position:relative;isolation:isolate;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:#000;border:0;border-radius:0;scroll-snap-align:start;scroll-snap-stop:always}
+    .cam{position:relative;isolation:isolate;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:#000;border:0;border-radius:0}
     .cam::before{content:"";position:absolute;inset:-40px;z-index:-1;background:var(--shot) center/cover;filter:blur(28px) brightness(.35)}
     .cam img{width:100%;height:auto;max-height:100%;min-height:180px;aspect-ratio:auto;object-fit:contain;background:transparent}
     .cam.err img{display:none}
@@ -51,7 +54,7 @@
     .cam .name{font-size:1.15rem}
     .cam .desc{font-size:.88rem;color:#d5dbe0}
     .cam a.open{font-size:.9rem;padding:6px 0}
-    footer{scroll-snap-align:start;min-height:100vh;min-height:100svh;padding:24px 18px 40px}
+    footer{min-height:100vh;min-height:100svh;padding:24px 18px 40px}
   }
   @media (max-height:500px) and (pointer:coarse){
     .cam img{height:100%}
@@ -207,7 +210,7 @@ Copertura attuale: Angrogna, Bobbio Pellice, Torre Pellice, Villar Pellice, Ror�
 <div class="log">
 <h3>Log manutenzione</h3>
 <ul>
-  <li>24/12/2026 09:42 — Nuova vista per cellulare: una webcam per schermata, con scorrimento verso il basso; le ferme da tempo vanno in fondo. Controllate una per una tutte le 15 webcam: 10 aggiornate a oggi; ferme Vaccera (17/02), Barant (13/10/2023), Jervis (22/08) e La Roccia (18/02), La Jumarre non più esistente. Nessuna webcam nuova trovata.</li>
+  <li>01/01/2027 16:15 — Sul telefono lo scorrimento è libero (non più a scatti); aggiunta l'icona per la schermata Home.</li>
 </ul>
 </div>
 </footer>
